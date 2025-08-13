@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Form with Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+    .success {
+      color: green;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Contact Us</h2>
+  <form id="contactForm" novalidate>
+    <!-- Name -->
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+    <div id="nameError" class="error"></div>
+
+    <!-- Email -->
+    <label for="email">Email</label>
+    <input type="text" id="email" placeholder="Enter your email">
+    <div id="emailError" class="error"></div>
+
+    <!-- Message -->
+    <label for="message">Message</label>
+    <textarea id="message" rows="4" placeholder="Enter your message"></textarea>
+    <div id="messageError" class="error"></div>
+
+    <!-- Submit -->
+    <button type="submit">Submit</button>
+    <div id="successMessage" class="success"></div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const messageInput = document.getElementById('message');
+
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const messageError = document.getElementById('messageError');
+  const successMessage = document.getElementById('successMessage');
+
+  // Email regex
+  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let isValid = true;
+
+    // Reset errors
+    nameError.textContent = '';
+    emailError.textContent = '';
+    messageError.textContent = '';
+    successMessage.textContent = '';
+
+    // Name validation
+    if (nameInput.value.trim() === '') {
+      nameError.textContent = 'Name is required';
+      isValid = false;
+    }
+
+    // Email validation
+    if (emailInput.value.trim() === '') {
+      emailError.textContent = 'Email is required';
+      isValid = false;
+    } else if (!emailPattern.test(emailInput.value.trim())) {
+      emailError.textContent = 'Enter a valid email address';
+      isValid = false;
+    }
+
+    // Message validation
+    if (messageInput.value.trim() === '') {
+      messageError.textContent = 'Message is required';
+      isValid = false;
+    }
+
+    // Success
+    if (isValid) {
+      successMessage.textContent = '✅ Form submitted successfully!';
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
